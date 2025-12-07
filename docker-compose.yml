@@ -1,0 +1,26 @@
+services:
+  backend:
+    build: ./backend
+    container_name: home-cloud-backend
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./uploads:/app/uploads
+    environment:
+      - PORT=3001
+      - UPLOAD_DIR=/app/uploads
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: home-cloud-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  uploads:
+    driver: local
+
